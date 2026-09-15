@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+backend/.venv/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local generated data (your marketing context and run history stay on your
+# machine). The whole directory, not `data/*.json`: that pattern only matches
+# the top level, so `data/companies/<company>.json` — the actual marketing
+# context — was being left tracked. The backend creates this directory at
+# startup, so a fresh clone needs nothing here, and production reads it from a
+# mounted volume instead.
+data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json

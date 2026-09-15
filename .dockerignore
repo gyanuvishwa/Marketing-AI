@@ -1,0 +1,39 @@
+# Keep the build context to what the backend image actually needs: backend/
+# and skills/. Everything else is either the frontend (deployed separately),
+# a local artifact, or private data that must never enter an image.
+#
+# Deliberately no `*.md` rule. The skills ARE markdown files, and an exclusion
+# plus a re-include is precisely the kind of pattern that silently ships an
+# image where every generation fails with "SKILL.md missing". The few stray
+# markdown files this keeps are worth not having that conversation.
+
+# The frontend is not part of this image.
+frontend/
+
+# Local marketing context and run history. Production reads these from the
+# mounted volume at DATA_DIR — a copy baked into the image would be both stale
+# and a leak of the team's own data.
+data/
+
+# Secrets. The platform injects real environment variables instead.
+.env
+.env.local
+
+# Local Python artifacts — the image builds its own environment.
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/.pytest_cache/
+
+# Version control and tooling: none of it runs in the container.
+.git/
+.claude/
+docs/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

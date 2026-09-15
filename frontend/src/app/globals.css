@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Tailwind v4 is configured in CSS (no tailwind.config.js needed).
+   These custom properties become utilities like `bg-surface`. */
+@theme {
+  --color-ink: #0f172a;
+  --color-surface: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-brand: #4f46e5;
+  --color-brand-dark: #4338ca;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
